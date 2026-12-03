@@ -38,6 +38,24 @@ Playlist on YouTube: https://www.youtube.com/playlist?list=PLc7eU9EOxODA
 | 13 | [Matrix Practice Set 1: Sizes, Products, Symmetry and the 2 by 2 Inverse](https://youtu.be/Q6W9UgjIf1Y) | [open](https://itissoftinfo.github.io/fem-course/session-2/13/) |
 | 14 | [Matrix Practice Set 2: 3 by 3 Inverses, Springs, Elimination and Gauss-Seidel](https://youtu.be/abZaEce67Og) | [open](https://itissoftinfo.github.io/fem-course/session-2/14/) |
 
+## FEM Session 3: Elasticity
+
+Playlist on YouTube: https://www.youtube.com/playlist?list=PLTt73qBgrzBg
+
+| No. | Video | Exercise page |
+|---|---|---|
+| 1 | [Stress, Strain and Displacement: The Words and Symbols of Elasticity](https://youtu.be/UtS43yVJo58) | - |
+| 2 | [Index Notation in Five Minutes: Free Indices, Summation and the Kronecker Delta](https://youtu.be/CXo2Cp6gbDg) | [open](https://itissoftinfo.github.io/fem-course/session-3/2/) |
+| 3 | [Equilibrium Inside a Solid: the Equations Every Stress Must Pass](https://youtu.be/kpL6kCaHh20) | [open](https://itissoftinfo.github.io/fem-course/session-3/3/) |
+| 4 | [Strain from Displacement, and Compatibility](https://youtu.be/B8YPWHm6w0I) | [open](https://itissoftinfo.github.io/fem-course/session-3/4/) |
+| 5 | [Hooke's Law in 2D: Plane Stress, Plane Strain and the Matrix D](https://youtu.be/gLpPodfYlcc) | [open](https://itissoftinfo.github.io/fem-course/session-3/5/) |
+| 6 | [Plane Stress or Plane Strain? One Ring, Two Different Bodies](https://youtu.be/1z1cErC3Es4) | [open](https://itissoftinfo.github.io/fem-course/session-3/6/) |
+| 7 | [Tractions and Boundary Conditions, One Component at a Time](https://youtu.be/FvV9Li5cqfA) | [open](https://itissoftinfo.github.io/fem-course/session-3/7/) |
+| 8 | [The Navier Equations: Elasticity in Displacements Only](https://youtu.be/sZ5DvVTlqlI) | [open](https://itissoftinfo.github.io/fem-course/session-3/8/) |
+| 9 | [Checking a Stress Field: Balance, Compatibility and the Edges](https://youtu.be/IG80aJNkG-Y) | [open](https://itissoftinfo.github.io/fem-course/session-3/9/) |
+
+Python code: [elasticity-01-equilibrium-equations.py](elasticity-01-equilibrium-equations.py), [elasticity-02-strain-compatibility.py](elasticity-02-strain-compatibility.py), [elasticity-03-material-matrix.py](elasticity-03-material-matrix.py), [elasticity-05-plane-stress-or-strain.py](elasticity-05-plane-stress-or-strain.py), [elasticity-07-tractions-boundary-conditions.py](elasticity-07-tractions-boundary-conditions.py)
+
 ## Licence
 
 - Code: MIT licence (see LICENSE).
