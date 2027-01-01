@@ -733,7 +733,7 @@
   function general(x) {
     if (x === 0) return "0";
     const a = Math.abs(x);
-    if (a >= 1e11 || a < 1e-4) return x.toExponential(4).replace(/e([+-])(\d)$/, "E$10$2").replace("e", "E");
+    if (a >= 1e11 || a < 1e-4) return x.toExponential(4).replace(/\.?0+(?=e)/, "").replace(/e([+-])(\d)$/, "E$10$2").replace("e", "E");
     return String(parseFloat(x.toPrecision(10)));
   }
   function digits(x, zeros, hashes) {
@@ -812,6 +812,32 @@
   }
 
   // ---- the page ----
+  // a number in a picture (page_figs.py): 6 significant digits or those of data-sig, commas from 1,000, a real minus sign
+  function figNumber(v, sig) {
+    if (typeof v !== "number") return String(v);
+    const x = Number(v.toPrecision(sig || 6));
+    return (x < 0 ? "\u2212" : "") + Math.abs(x).toLocaleString("en-GB", { maximumFractionDigits: 10 });
+  }
+  // the pictures follow the page: numbers, arrows (turned round for a minus sign, gone at zero), and a note instead of
+  // the picture when the node numbers of the network are changed
+  function paintFigures(doc, sheet) {
+    doc.querySelectorAll("[data-fig]").forEach((el) => {
+      const v = sheet.value(el.dataset.fig);
+      el.textContent = figNumber("abs" in el.dataset && typeof v === "number" ? Math.abs(v) : v, Number(el.dataset.sig));
+    });
+    doc.querySelectorAll("[data-arrow]").forEach((el) => {
+      const v = sheet.value(el.dataset.arrow);
+      el.style.display = v ? "" : "none";
+      const flip = el.querySelector(".flip");
+      const word = el.querySelector("[data-xs]");
+      if (word) word.setAttribute("x", word.dataset.xs.split(" ")[v < 0 ? 1 : 0]);
+      if (flip) { if (v < 0) flip.setAttribute("transform", flip.dataset.back); else flip.removeAttribute("transform"); }
+    });
+    doc.querySelectorAll("figure[data-for]").forEach((el) => {
+      el.classList.toggle("other", !el.dataset.for.split(",").every((x) => { const [r, n] = x.split(":"); return sheet.value(r) === Number(n); }));
+    });
+  }
+
   function start(doc) {
     const data = JSON.parse(doc.getElementById("sheet-data").textContent);
     const sheet = new Sheet(data.cells);
@@ -827,6 +853,7 @@
         outs[r].textContent = format(v, fmt(r));
         outs[r].classList.toggle("err", v instanceof XlError);
       }
+      paintFigures(doc, sheet);
     }
     function showInput(r) {
       inputs[r].value = format(sheet.cells[r].v, fmt(r)).replace(/,/g, "").replace("−", "-");
@@ -878,5 +905,56 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.addEventListener("DOMContentLoaded", () => {
     if (root.document.getElementById("sheet-data")) start(root.document);
+  });
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* Everything in full, no scroll bars (user, 2026-12-30). fem_site.py puts this part at the end of sheet.js and steps.js.
+   What is wider than its card first gets more room (a wide table may stand out of the column on a wide screen), then
+   narrower cells, then a line break between two parts of an equation, and only then a smaller size. */
+(function (root) {
+  "use strict";
+  if (typeof document === "undefined") return;
+  const BOX = ".r, .block, .pic, .fig, .calc-wrap";
+  const over = (e) => {
+    const s = root.getComputedStyle(e), have = e.clientWidth;
+    let need = e.scrollWidth > have ? e.scrollWidth + parseFloat(s.paddingRight) : have;
+    const t = e.querySelector(":scope > table");            // a table may already stand on the edge of its card
+    if (t) need = Math.max(need, t.offsetWidth + parseFloat(s.paddingLeft) + parseFloat(s.paddingRight));
+    return [have, need];
+  };
+  const zoomOf = (e) => { const [h, n] = over(e); return n > h ? h / n : 1; };
+  function fit() {
+    if (document.getElementById("bar")) return;             // a picture of the page for a slide has its own size
+    const page = document.documentElement.clientWidth;
+    document.querySelectorAll(BOX).forEach((e) => {
+      e.style.zoom = ""; e.style.marginLeft = ""; e.style.marginRight = "";
+      e.classList.remove("tight", "wrap");
+      if (!e.clientWidth || zoomOf(e) === 1) return;
+      const widen = () => {                                 // a wide table: out of the column, as far as the screen goes
+        const [h, n] = over(e), room = Math.max(0, Math.min(n - h + 2, page - 32 - e.offsetWidth)) / 2;
+        if (e.classList.contains("block") && room > 0) { e.style.marginLeft = -room + "px"; e.style.marginRight = -room + "px"; }
+      };
+      widen();
+      if (zoomOf(e) < 1) {
+        e.classList.add("tight"); e.style.marginLeft = ""; e.style.marginRight = "";
+        widen();
+      }
+      if (e.classList.contains("flow") && zoomOf(e) < 0.8) e.classList.add("wrap");
+      let z = 1;
+      for (let k = 0; k < 6; k++) {
+        const f = zoomOf(e);
+        if (f === 1) break;
+        z *= f * 0.995;
+        e.style.zoom = z;
+      }
+    });
+  }
+  let waiting = 0;
+  const later = () => { if (!waiting) waiting = root.requestAnimationFrame(() => { waiting = 0; fit(); }); };
+  root.addEventListener("load", () => {
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+    root.addEventListener("resize", later);
+    ["input", "change", "click", "toggle"].forEach((t) => document.addEventListener(t, later, true));
   });
 })(typeof window !== "undefined" ? window : globalThis);

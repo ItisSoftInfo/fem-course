@@ -38,15 +38,19 @@ button {
 button.solve { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; }
 button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .block {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; padding: 3px;   /* nothing scrolls: fit.js makes room (2026-12-30) */
 }
+.block.tight td { padding-left: 4px; padding-right: 4px; }
+.block.tight td.wrap { min-width: 10em; }
+.block.tight td.text { min-width: 4em; }
+.block.tight input[data-in] { width: 4.4em; padding: 3px 4px; }
 table { border-collapse: collapse; margin: 0; }
 .prose table { width: 100%; }
 .prose td.wrap { min-width: 0; max-width: none; }
 td { padding: 4px 10px; vertical-align: middle; font-variant-numeric: tabular-nums; }
 tr + tr td { border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent); }
 td.text { min-width: 7em; }
+td.text.short { min-width: 3em; white-space: nowrap; }
 td.wrap { min-width: 16em; max-width: 60em; }
 td.head { font-weight: 700; }
 td.big { font-size: 20px; font-weight: 700; padding-top: 12px; }
@@ -84,6 +88,36 @@ footer { color: var(--muted); font-size: 13px; padding-top: 12px; padding-bottom
 nav.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0 8px; font-size: 14px; }
 nav.pager a { color: var(--accent); }
 @media (max-width: 560px) { h1 { font-size: 22px; } td { padding: 4px 8px; } td.wrap { min-width: 13em; } }
+/* spring pictures (page_figs.py, 2026-12-25) */
+.fig { margin: 14px 0; padding: 12px 14px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.fig svg { display: block; width: 100%; min-width: 0 !important; height: auto; margin: 0 auto; font-size: 14px; fill: var(--ink); }
+.fig figcaption, .fig .off { font-size: 13px; color: var(--muted); text-align: center; margin: 6px 0 0; }
+.fig .off { display: none; }
+.fig.other svg, .fig.other figcaption { display: none; }
+.fig.other .off { display: block; }
+.fig .spring, .fig .dim, .fig .hatch, .fig .shaft { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.fig .bar { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.fig .stand { fill: var(--result); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.fig .area { fill: var(--result); stroke: var(--line); stroke-width: 1.4; }
+.fig .pad { fill: none; stroke: var(--muted); stroke-width: 9; stroke-linecap: round; }
+.fig .spring.hi { stroke: var(--accent); }
+.fig .spring.stiff { stroke: #e8590c; stroke-width: 4; }
+.fig .dim, .fig .hatch { stroke: var(--muted); stroke-width: 1.4; }
+.fig .wall { fill: var(--muted); }
+.fig .wall.shifted { fill: var(--red); }
+.fig .node { fill: var(--card); stroke: var(--ink); stroke-width: 2.4; }
+.fig .mass { fill: var(--result); stroke: var(--ink); stroke-width: 2.4; }
+.fig .shaft { stroke-width: 3; }
+.fig .load.shaft { stroke: var(--red); }
+.fig .move.shaft { stroke: var(--accent); }
+.fig .head { stroke: none; }
+.fig text { stroke: none; }
+.fig .k { fill: var(--muted); }
+.fig .k.hi, .fig .move { fill: var(--accent); }
+.fig .load { fill: var(--red); }
+.fig text.load, .fig text.move, .fig text.n, .fig text.stiff { font-weight: 600; }
+.fig text.stiff { fill: #e8590c; font-style: italic; font-size: 17px; }
+.fig .shaft { fill: none; }
 /* Your own matrices (matrix.js) */
 section.calc { margin: 22px 0 8px; }
 section.calc h2 { font-size: 20px; margin: 0 0 4px; }
@@ -95,7 +129,6 @@ section.calc h3 { font-size: 16px; margin: 0 0 6px; }
 .calc-mat, .calc-out { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; max-width: 100%; box-sizing: border-box; }
 .calc-out { margin-top: 12px; }
 .calc-size { font-size: 14px; margin-bottom: 8px; }
-.calc-wrap { overflow-x: auto; }
 .calc-wrap table { border-collapse: collapse; }
 .calc-wrap td { padding: 2px; border: 0; }
 .calc-mat td input { width: 4.6em; text-align: right; font: inherit; font-variant-numeric: tabular-nums; background: var(--input); color: var(--input-ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
